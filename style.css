@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap');
+
+:root {
+  --gold: #b89150;
+  --bg-dark: #08080f;
+  --red: #c0392b;
+  --green: #27ae60;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body { 
+  background: var(--bg-dark); 
+  color: #e8e0d0; 
+  font-family: 'Noto Sans JP', sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#game-container {
+  width: 100%;
+  max-width: 500px;
+  height: 100%;
+  position: relative;
+  border-left: 1px solid #333;
+  border-right: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+}
+
+#bg-layer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #16213e 0%, #08080f 100%);
+  z-index: -1;
+}
+
+.scanline {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.1) 3px);
+  pointer-events: none;
+}
+
+.header {
+  padding: 15px;
+  background: rgba(0,0,0,0.9);
+  border-bottom: 1px solid var(--gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-badge { font-family: 'Noto Serif JP', serif; color: var(--gold); font-size: 12px; letter-spacing: 1px; }
+
+#game-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.story-panel {
+  padding: 20px;
+  background: rgba(10, 10, 25, 0.8);
+  border-bottom: 1px solid #222;
+}
+
+.story-text {
+  font-family: 'Noto Serif JP', serif;
+  line-height: 1.8;
+  font-size: 15px;
+  margin-bottom: 15px;
+  color: #cfc5b4;
+}
+
+.situation {
+  font-size: 13px;
+  color: var(--gold);
+  padding: 10px;
+  border-left: 3px solid var(--gold);
+  background: rgba(184, 145, 80, 0.05);
+}
+
+.action-area {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice-btn {
+  background: #1a1a2e;
+  border: 1px solid #444;
+  color: #fff;
+  padding: 14px;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.choice-btn:active { background: #16213e; border-color: var(--gold); }
+
+.result-box { padding: 15px; border-radius: 4px; margin-top: 10px; display: none; font-size: 14px; line-height: 1.6; border-left: 4px solid; }
+.ok { background: #081a10; border-color: var(--green); color: #5dde8a; }
+.ng { background: #1a0808; border-color: var(--red); color: #e07070; }
+
+.next-btn {
+  background: var(--gold);
+  color: #000;
+  border: none;
+  padding: 16px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+  display: none;
+}
+
+/* ミニゲーム：AED捜索（中央寄せ） */
+#search-container {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 8px;
+}
+.aed-hit {
+  position: absolute;
+  top: 35%;
+  left: 62%; /* スマホ対応：中央より少し右 */
+  width: 60px;
+  height: 70px;
+  background: var(--red);
+  border: 2px solid #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 10px;
+  box-shadow: 0 0 15px var(--red);
+}
+
+/* ミニゲーム：119番通報（チャット形式） */
+.call-log {
+  background: #000;
+  border-radius: 8px;
+  padding: 10px;
+  height: 120px;
+  overflow-y: auto;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.msg-op { color: var(--gold); margin-bottom: 5px; }
+.msg-me { color: #fff; text-align: right; margin-bottom: 5px; }
+
+/* ミニゲーム：CPR */
+#cpr-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--red);
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 5px solid #fff;
+  font-weight: bold;
+  box-shadow: 0 0 20px rgba(192, 57, 43, 0.5);
+  cursor: pointer;
+}
+.progress-bar-wrap { height: 10px; background: #222; border-radius: 5px; margin-top: 10px; overflow: hidden; }
+#progress-fill { height: 100%; width: 0%; background: var(--gold); transition: 0.1s; }
+
+.life-dots { display: flex; gap: 5px; padding: 10px; justify-content: center; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
+.dot.off { background: #333; }
